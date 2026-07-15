@@ -119,6 +119,46 @@ Acc:
       acc_w: 7.6421981867617645e-04
 ```
 
+## standalone (non-ROS) build
+
+A ROS-free command-line version lives in `standalone/`. It reuses the same Allan-variance
+math (`src/gyr_lib`, `src/acc_lib`) but reads IMU samples from a CSV file instead of
+subscribing to a ROS topic, so it only needs OpenCV, Eigen3 and Ceres.
+
+### to build
+
+```
+cd standalone
+mkdir build && cd build
+cmake ..
+make -j$(nproc)
+```
+
+### to run
+
+Input is a CSV file with one line per sample:
+
+```
+timestamp_ns,wx,wy,wz,ax,ay,az
+```
+
+with gyro rates in `rad/s`, accelerations in `m/s^2`, and timestamps in nanoseconds
+(the layout used by EuRoC / Kalibr `imu0.csv` files). Header rows are skipped automatically.
+
+```
+./imu_allan_variance <input_csv> <imu_name> <output_dir> [max_time_min=120] [max_cluster=100]
+```
+
+e.g.
+
+```
+./imu_allan_variance ~/data/imu0.csv my_imu ../data/ 120 100
+```
+
+This writes `<imu_name>_imu_param.yaml` plus the same `data_*_t/x/y/z.txt` files the ROS
+node produces, into `<output_dir>`, so the existing `scripts/*.m` plotting scripts work
+unchanged.
+
 ## dataset
 
 DJI A3: `400Hz`

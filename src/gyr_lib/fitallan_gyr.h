@@ -64,6 +64,18 @@ class FitAllanGyr
     std::vector< double > calcSimDeviation( const std::vector< double > taus ) const;
     double getBiasInstability( ) const;
     double getWhiteNoise( ) const;
+    /**
+     * @brief getRateRandomWalk
+     *        Continuous-time bias random walk standard deviation (the Allan-deviation
+     *        slope +1/2 term), i.e. the driving noise density of a Brownian-motion bias
+     *        model. This is the quantity VIO noise models (e.g. basalt's --gyro-bias-std,
+     *        ORB_SLAM3's IMU.GyroWalk) expect -- distinct from getBiasInstability(), which
+     *        is the Allan-deviation curve's flat/slope-0 flicker-noise floor and has
+     *        different units (rad/s, not rad/s/sqrt(s)).
+     * @unit: rad / (s * sqrt(s))
+     * @return
+     */
+    double getRateRandomWalk( ) const;
 
     private:
     std::vector< double > initValue( std::vector< double > sigma2s, std::vector< double > taus );

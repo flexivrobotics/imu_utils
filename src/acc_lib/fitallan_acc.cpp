@@ -127,6 +127,17 @@ FitAllanAcc::getWhiteNoise( ) const
     return sqrt( freq ) * sqrt( calcSigma2( Q, N, B, K, R, 1 ) );
 }
 
+double
+FitAllanAcc::getRateRandomWalk( ) const
+{
+    // Unlike the gyro fit, accel sigma2/tau are never rescaled to an hour-based unit
+    // system (pushMPerSec2 stores raw m/s^2), so raw K is already in m/(s^2*sqrt(s)) --
+    // no unit conversion needed, only the standard IEEE-952 sqrt(3) scaling from the
+    // fitted curve amplitude to the conventional K coefficient (mirrors getK()'s
+    // 60*sqrt(3) for the gyro case, minus the deg->rad and hr-based factors).
+    return sqrt( 3.0 * K * K );
+}
+
 std::vector< double >
 FitAllanAcc::checkData( std::vector< double > sigma2s, std::vector< double > taus )
 {

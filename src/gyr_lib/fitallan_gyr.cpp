@@ -130,6 +130,18 @@ FitAllanGyr::getWhiteNoise( ) const
 }
 
 double
+FitAllanGyr::getRateRandomWalk( ) const
+{
+    // K is fit against tau in seconds against sigma2 in (deg/hr)^2, so raw K has units
+    // deg/(hr*sqrt(s)); converting deg->rad (/57.3) and 1/hr->1/s (/3600) gives
+    // rad/(s*sqrt(s)) directly, with no further sqrt(s)->sqrt(hr) conversion needed since
+    // the sqrt(tau) term was never expressed in hours. sqrt(3) is the standard IEEE-952
+    // scaling from the fitted curve amplitude to the conventional K coefficient (same
+    // convention as getK()'s 60*sqrt(3), minus the sqrt(s)->sqrt(hr) factor of 60).
+    return sqrt( 3.0 * K * K ) / ( 57.3 * 3600.0 );
+}
+
+double
 FitAllanGyr::findMinNum( const std::vector< double > num ) const
 {
     double min = 1000.0;
